@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import {
   absoluteUrl,
   baseShipping,
+  corporateShippingNotice,
   siteLocale,
   siteName,
   siteOgImage,
@@ -90,7 +91,8 @@ export default function TermsPage() {
           <h2>送料と発送</h2>
           <p>
             発送はレターパックで行い、追跡番号を案内します。基本送料は全国一律
-            {yen(baseShipping)}円です。{shippingNotice}
+            {yen(baseShipping)}円です。{corporateShippingNotice}そのほか、
+            {shippingNotice}
           </p>
         </article>
 

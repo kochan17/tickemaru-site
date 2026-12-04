@@ -4,7 +4,6 @@ import OrderCalculator from "./OrderCalculator";
 import {
   absoluteUrl,
   baseShipping,
-  corporateShippingNotice,
   faqs,
   faceValue,
   licenseNumber,
@@ -339,7 +338,7 @@ export default function Home() {
         <div>
           <p className="eyebrow">送料と発送</p>
           <h2>追跡番号付きレターパックで、確実にお届け</h2>
-          <p className="shipping-copy">{`追跡番号は原則入金確認の当日中にメールでお知らせし、配送状況をいつでも確認できます。1注文あたりの基本送料は、枚数にかかわらず全国一律${yen(baseShipping)}円です。${corporateShippingNotice}そのほか、${shippingNotice}`}</p>
+          <p className="shipping-copy">{`追跡番号は原則入金確認の当日中にメールでお知らせし、配送状況をいつでも確認できます。1注文あたりの基本送料は、枚数にかかわらず全国一律${yen(baseShipping)}円です。${shippingNotice}`}</p>
         </div>
         <div className="shipping-rule-card">
           <span>送料の考え方</span>
@@ -348,7 +347,7 @@ export default function Home() {
           </strong>
           <p className="shipping-rule">
             枚数にかかわらず基本送料は{yen(baseShipping)}円です。
-            {corporateShippingNotice}そのほか、{shippingNotice}
+            {shippingNotice}
           </p>
         </div>
       </section>

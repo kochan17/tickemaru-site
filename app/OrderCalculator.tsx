@@ -2,12 +2,12 @@
 
 import { useMemo, useState } from "react";
 import {
-  baseShipping,
   calculateShipping,
   lineMessageUrl,
   lineUrlForSource,
   products,
   shippingNotice,
+  shippingRangeText,
   unitPrice,
   visitSourceNote,
 } from "./site-config";
@@ -67,7 +67,7 @@ export default function OrderCalculator() {
     "",
     `合計枚数：${totalCount}枚`,
     `商品合計：${yen(itemTotal)}`,
-    `送料（基本）：${yen(shipping)}`,
+    `送料（最安）：${yen(shipping)}`,
     `振込予定額（目安）：${yen(grandTotal)}`,
     `※${shippingNotice}`,
     "",
@@ -104,8 +104,8 @@ export default function OrderCalculator() {
         <p className="eyebrow">かんたん見積もり</p>
         <h2>枚数を入れて、そのままLINEで送る</h2>
         <p>
-          すべて1枚{yen(unitPrice)}。1注文あたりの基本送料は、枚数にかかわらず全国一律
-          {yen(baseShipping)}です。{shippingNotice}
+          すべて1枚{yen(unitPrice)}。送料は1注文あたり{shippingRangeText}で、送付先によって決まります。
+          見積もりは最安の送料で計算します。
           入力した注文内容は、ボタンひとつでLINEに送れます。
         </p>
       </div>
@@ -176,7 +176,7 @@ export default function OrderCalculator() {
             <strong>{yen(itemTotal)}</strong>
           </div>
           <div className="quote-line">
-            <span>送料（基本）</span>
+            <span>送料（最安）</span>
             <strong>{yen(shipping)}</strong>
           </div>
           <div className="quote-total">

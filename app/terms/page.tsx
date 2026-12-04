@@ -2,15 +2,13 @@
 import type { Metadata } from "next";
 import {
   absoluteUrl,
-  baseShipping,
-  corporateShippingNotice,
   siteLocale,
   siteName,
   siteOgImage,
-  shippingNotice,
+  shippingConfirmNotice,
+  shippingRangeText,
 } from "../site-config";
 
-const yen = new Intl.NumberFormat("ja-JP").format;
 const description =
   "チケまるの商品券・ギフトカード注文、支払い、送料、発送、返品・キャンセル、禁止事項に関する利用条件です。";
 
@@ -90,9 +88,8 @@ export default function TermsPage() {
         <article className="content-panel">
           <h2>送料と発送</h2>
           <p>
-            発送はレターパックで行い、追跡番号を案内します。基本送料は全国一律
-            {yen(baseShipping)}円です。{corporateShippingNotice}そのほか、
-            {shippingNotice}
+            発送はレターパックで行い、追跡番号を案内します。送料は1注文あたり
+            {shippingRangeText}で、送付先により異なります。{shippingConfirmNotice}
           </p>
         </article>
 

@@ -103,14 +103,15 @@ export const licenseNumber = "東京都公安委員会 第305512518791号";
 
 export const unitPrice = 999;
 export const faceValue = 1000;
-export const baseShipping = 1500;
+// 送料は送付先によって決まる。サイトでは最安〜最高の幅で見せ、見積もりと注文メモは最安の送料で出す。
+// 確定額は注文前にLINEで案内する。
+export const baseShipping = 1200;
+export const maxShipping = 3300;
+export const shippingRangeText = `${baseShipping.toLocaleString("ja-JP")}円〜${maxShipping.toLocaleString("ja-JP")}円`;
+// 注文メモの「※」の行にそのまま入る文。LINE側で注文相談を定型文として見分ける形に含まれるので、文面を変えない。
 export const shippingNotice =
   "送付先住所などにより送料が異なる場合があります。確定送料は注文前にLINEでご案内します。";
-// 送付先が業者・会社の注文で適用することがある送料。
-// 注文メモ（OrderCalculator の memo）には入れない。メモの行の形を変えると、
-// LINEに届いた注文相談を定型文として見分ける側の設定も直す必要があるため。
-export const corporateShipping = 3300;
-export const corporateShippingNotice = `送付先が業者・会社の場合、送料は${corporateShipping.toLocaleString("ja-JP")}円となることがあります。`;
+export const shippingConfirmNotice = "確定送料は注文前にLINEでご案内します。";
 
 export function absoluteUrl(path = "/") {
   return new URL(path, siteUrl).toString();
@@ -157,7 +158,7 @@ export const faqs = [
   },
   {
     question: "1枚だけでも注文できますか？",
-    answer: `1枚からご注文いただけます。1注文あたりの基本送料は、枚数にかかわらず全国一律${baseShipping.toLocaleString("ja-JP")}円です。${corporateShippingNotice}そのほか、${shippingNotice}`,
+    answer: `1枚からご注文いただけます。送料は1注文あたり${shippingRangeText}で、枚数にかかわらず送付先によって決まります。${shippingConfirmNotice}`,
   },
   {
     question: "支払い方法は何がありますか？",
@@ -185,7 +186,7 @@ export const legalRows = [
   ],
   [
     "商品代金以外の必要料金",
-    `基本送料：全国一律${baseShipping.toLocaleString("ja-JP")}円。ただし、${corporateShippingNotice}そのほか、${shippingNotice}銀行振込手数料はお客様負担です。`,
+    `送料：1注文あたり${shippingRangeText}（送付先により異なります）。${shippingConfirmNotice}銀行振込手数料はお客様負担です。`,
   ],
   ["支払い方法", "銀行振込"],
   [

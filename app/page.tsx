@@ -4,7 +4,7 @@ import OrderCalculator from "./OrderCalculator";
 import {
   absoluteUrl,
   baseShipping,
-  corporateShippingNotice,
+  maxShipping,
   faqs,
   faceValue,
   licenseNumber,
@@ -18,7 +18,8 @@ import {
   siteOgImage,
   siteTitle,
   siteUrl,
-  shippingNotice,
+  shippingConfirmNotice,
+  shippingRangeText,
   unitPrice,
 } from "./site-config";
 
@@ -281,10 +282,10 @@ export default function Home() {
             </dd>
           </div>
           <div>
-            <dt>基本送料（1注文）</dt>
+            <dt>送料（1注文）</dt>
             <dd>
-              全国一律 <em>{yen(baseShipping)}</em> 円
-              <small className="fact-note">送付先住所などにより変動あり</small>
+              <em>{yen(baseShipping)}</em> 円〜
+              <small className="fact-note">送付先により{yen(maxShipping)}円まで</small>
             </dd>
           </div>
           <div>
@@ -339,16 +340,16 @@ export default function Home() {
         <div>
           <p className="eyebrow">送料と発送</p>
           <h2>追跡番号付きレターパックで、確実にお届け</h2>
-          <p className="shipping-copy">{`追跡番号は原則入金確認の当日中にメールでお知らせし、配送状況をいつでも確認できます。1注文あたりの基本送料は、枚数にかかわらず全国一律${yen(baseShipping)}円です。${corporateShippingNotice}そのほか、${shippingNotice}`}</p>
+          <p className="shipping-copy">{`追跡番号は原則入金確認の当日中にメールでお知らせし、配送状況をいつでも確認できます。送料は1注文あたり${shippingRangeText}で、枚数にかかわらず送付先によって決まります。${shippingConfirmNotice}`}</p>
         </div>
         <div className="shipping-rule-card">
           <span>送料の考え方</span>
           <strong>
-            基本送料 {yen(baseShipping)}円 <small>/ 1注文</small>
+            送料 {yen(baseShipping)}円〜 <small>/ 1注文</small>
           </strong>
           <p className="shipping-rule">
-            枚数にかかわらず基本送料は{yen(baseShipping)}円です。
-            {corporateShippingNotice}そのほか、{shippingNotice}
+            枚数にかかわらず、送付先により{shippingRangeText}です。
+            {shippingConfirmNotice}
           </p>
         </div>
       </section>

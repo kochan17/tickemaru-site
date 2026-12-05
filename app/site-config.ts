@@ -106,7 +106,7 @@ export const faceValue = 1000;
 // 送料は送付先によって決まる。サイトでは最安〜最高の幅で見せ、見積もりと注文メモは最安の送料で出す。
 // 確定額は注文前にLINEで案内する。
 export const baseShipping = 1200;
-export const maxShipping = 3300;
+export const maxShipping = 1900;
 export const shippingRangeText = `${baseShipping.toLocaleString("ja-JP")}円〜${maxShipping.toLocaleString("ja-JP")}円`;
 // 注文メモの「※」の行にそのまま入る文。LINE側で注文相談を定型文として見分ける形に含まれるので、文面を変えない。
 export const shippingNotice =

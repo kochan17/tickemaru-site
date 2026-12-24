@@ -340,7 +340,7 @@ export default function Home() {
         <div>
           <p className="eyebrow">送料と発送</p>
           <h2>追跡番号付きレターパックで、確実にお届け</h2>
-          <p className="shipping-copy">{`追跡番号は原則入金確認の当日中にメールでお知らせし、配送状況をいつでも確認できます。送料は1注文あたり${shippingRangeText}で、枚数にかかわらず送付先によって決まります。${shippingConfirmNotice}`}</p>
+          <p className="shipping-copy">{`追跡番号は原則入金確認の当日中に、メールとLINEでお知らせします（送り先によってはメールのみ）。配送状況をいつでも確認できます。送料は1注文あたり${shippingRangeText}で、枚数にかかわらず送付先によって決まります。${shippingConfirmNotice}`}</p>
         </div>
         <div className="shipping-rule-card">
           <span>送料の考え方</span>
@@ -384,7 +384,7 @@ export default function Home() {
             [
               "4",
               "追跡発送",
-              "ご入金から2日以内にレターパックで発送します。追跡番号は原則入金確認の当日中にメールでお知らせします。",
+              "ご入金から2日以内にレターパックで発送します。追跡番号は原則入金確認の当日中に、メールとLINEでお知らせします（送り先によってはメールのみ）。",
             ],
           ].map(([number, title, body]) => (
             <article className="flow-card" key={number}>
